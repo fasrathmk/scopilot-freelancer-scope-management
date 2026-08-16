@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:scopilot;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+
+jwt:
+  secret: test-secret-which-is-at-least-256-bits-long-hs256
+app:
+  frontend-url: http://localhost:5173
+

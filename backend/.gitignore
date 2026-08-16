@@ -1,0 +1,17 @@
+target/
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+.env
+.env.*
+!.env.example
+.env.local
+*.log
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.class
+hs_err_pid*
+replay_pid*

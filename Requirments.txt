@@ -1,0 +1,22 @@
+Intelligent Scope & Workload Decision Support for Freelancers
+				(Scopilot)
+
+Scopilot: 
+An Intelligent Scope Change Detection and Digital Twin-Based Decision Support System for Freelancers
+
+
+
+For your two-day prototype, my preferred combination is:
+Frontend: React + Vite + Tailwind CSS
+Backend: Java + Spring Boot + Maven
+Database: PostgreSQL
+AI: Gemini API
+Frontend Hosting: Vercel
+Backend Hosting: Render
+Database Hosting: Neon PostgreSQL
+Version Control: Git + GitHub
+
+
+One important point: 
+don't deploy the Spring Boot backend to Vercel for this project. Keep Vercel for React and use a service designed for a persistent Java backend such as Render/Railway.
+

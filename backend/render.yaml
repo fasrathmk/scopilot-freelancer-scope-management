@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: scopilot-backend
+    runtime: java
+    plan: free
+    buildCommand: mvn -DskipTests clean package
+    startCommand: java -Dserver.port=$PORT -jar target/scopilot-backend-1.0.0.jar
+    healthCheckPath: /api/freelancer
+    envVars:
+      - key: JAVA_VERSION
+        value: "21"
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: FRONTEND_URL
+        sync: false

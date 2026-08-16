@@ -1,0 +1,33 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: scopilot
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/scopilot}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-3.5-flash}
+
+jwt:
+  secret: ${JWT_SECRET:change-this-dev-secret-to-a-long-random-value-32b}
+  expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
