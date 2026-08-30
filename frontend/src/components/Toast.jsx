@@ -29,8 +29,8 @@ export function ToastProvider({ children }) {
               toast.tone === 'error'
                 ? 'border-red-200 bg-white text-red-800'
                 : toast.tone === 'success'
-                  ? 'border-emerald-200 bg-white text-emerald-800'
-                  : 'border-slate-200 bg-white text-slate-800'
+                  ? 'border-brand-teal/40 bg-white text-brand-ink'
+                  : 'border-brand-ink/10 bg-white text-brand-ink'
             }`}
           >
             {toast.message}

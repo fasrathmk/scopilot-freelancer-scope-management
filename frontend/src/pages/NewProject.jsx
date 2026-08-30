@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { analyzeProject, createProject, decideProject } from '../api/projects'
-import PageHeader from '../components/PageHeader'
+import PageHeader, { SectionTitle } from '../components/PageHeader'
 import WorkloadBar from '../components/WorkloadBar'
 import { RecommendationBadge } from '../components/StatusBadge'
 import ConfirmModal from '../components/ConfirmModal'
 import { useToast } from '../components/Toast'
+import { formatRemaining } from '../lib/format'
 
 const emptyForm = {
   title: '',
@@ -23,7 +24,10 @@ const emptyForm = {
 function defaultDeadline() {
   const date = new Date()
   date.setDate(date.getDate() + 4)
-  return date.toISOString().slice(0, 10)
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
 export default function NewProject() {
@@ -102,7 +106,7 @@ export default function NewProject() {
     <div>
       <PageHeader
         title="New project"
-        description="Paste a client brief from anywhere. Scopilot structures the scope and simulates workload impact before you accept."
+        description="Paste a client brief from anywhere. The brief is structured and workload impact is simulated before you accept."
       />
 
       <form onSubmit={onAnalyze} className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
@@ -150,6 +154,7 @@ export default function NewProject() {
             <div>
               <label className="label">Deadline</label>
               <input className="input" type="date" value={form.deadline} onChange={(e) => update('deadline', e.target.value)} />
+              {form.deadline ? <p className="mt-1 text-xs text-brand-ink/65">{formatRemaining(form.deadline)}</p> : null}
               {errors.deadline ? <p className="mt-1 text-xs text-red-700">{errors.deadline}</p> : null}
             </div>
             <div>
@@ -189,9 +194,9 @@ export default function NewProject() {
         <aside className="space-y-4">
           {brief ? (
             <section className="card space-y-3">
-              <h2 className="text-sm font-semibold">Brief analysis</h2>
-              {brief.warning ? <p className="rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">{brief.warning}</p> : null}
-              <p className="text-sm text-slate-700">{brief.summary}</p>
+              <SectionTitle>Brief analysis</SectionTitle>
+              {brief.warning ? <p className="rounded-lg bg-brand-gold/15 px-3 py-2 text-xs text-brand-ink">{brief.warning}</p> : null}
+              <p className="text-sm text-brand-ink/80">{brief.summary}</p>
               <Meta label="Complexity" value={brief.complexity} />
               <Meta label="Estimated hours" value={`${brief.adjustedEstimatedHours ?? brief.estimatedHours}h`} />
               <Meta label="Budget" value={brief.budgetAssessment} />
@@ -202,8 +207,8 @@ export default function NewProject() {
             </section>
           ) : (
             <section className="card">
-              <h2 className="text-sm font-semibold">What happens next</h2>
-              <p className="mt-2 text-sm text-slate-600">
+              <SectionTitle>What happens next</SectionTitle>
+              <p className="mt-2 text-sm text-brand-ink/70">
                 The backend extracts structured requirements, then the Digital Twin scores feasibility using workload, deadline, skill match, budget, and complexity. You make the final decision.
               </p>
             </section>
@@ -212,11 +217,11 @@ export default function NewProject() {
           {feasibility ? (
             <section className="card space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold">Digital Twin feasibility</h2>
+                <SectionTitle>Digital Twin feasibility</SectionTitle>
                 <RecommendationBadge value={feasibility.recommendation} />
               </div>
               <div className="text-3xl font-semibold">{feasibility.score}</div>
-              <p className="text-xs text-slate-500">Score 80–100 accept · 50–79 negotiate · 0–49 reject</p>
+              <p className="text-xs text-brand-ink/65">Score 80–100 accept · 50–79 negotiate · 0–49 reject</p>
               <WorkloadBar value={feasibility.currentWorkload} label="Current workload" />
               <WorkloadBar value={feasibility.projectedWorkload} label="Projected if accepted" />
               <Meta label="Estimated hours" value={`${feasibility.estimatedHours}h`} />
@@ -234,7 +239,7 @@ export default function NewProject() {
                 </button>
               </div>
               {result ? (
-                <Link to={`/projects/${result.projectId}`} className="block text-sm text-accent hover:underline">
+                <Link to={`/projects/${result.projectId}`} className="block text-sm text-brand-teal hover:underline">
                   Open project
                 </Link>
               ) : null}
@@ -261,8 +266,8 @@ export default function NewProject() {
 function Meta({ label, value }) {
   return (
     <div className="flex items-center justify-between text-sm">
-      <span className="text-slate-500">{label}</span>
-      <span className="font-medium text-slate-900">{value || '—'}</span>
+      <span className="text-brand-ink/65">{label}</span>
+      <span className="font-medium text-brand-ink">{value || '—'}</span>
     </div>
   )
 }
@@ -271,8 +276,8 @@ function List({ title, items }) {
   if (!items?.length) return null
   return (
     <div>
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h3>
-      <ul className="mt-1 space-y-1 text-sm text-slate-700">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-brand-ink/65">{title}</h3>
+      <ul className="mt-1 space-y-1 text-sm text-brand-ink/80">
         {items.map((item) => (
           <li key={item}>• {item}</li>
         ))}

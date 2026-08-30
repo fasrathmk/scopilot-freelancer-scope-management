@@ -7,19 +7,23 @@ export default {
         sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
       },
       colors: {
-        ink: {
-          950: '#111827',
-          700: '#374151',
-          500: '#6b7280',
-          400: '#9ca3af',
+        brand: {
+          gold: '#EBAE29',
+          teal: '#589C80',
+          ink: '#132228',
+          cream: '#F5EED2',
+          canvas: '#F4F4F1',
         },
         accent: {
-          DEFAULT: '#3f4c7a',
-          dark: '#323c62',
+          DEFAULT: '#589C80',
+          dark: '#457866',
         },
       },
       boxShadow: {
-        card: '0 1px 2px rgba(17, 24, 39, 0.04)',
+        card: '0 1px 2px rgba(19, 34, 40, 0.04), 0 1px 3px rgba(19, 34, 40, 0.03)',
+      },
+      borderRadius: {
+        card: '0.75rem',
       },
     },
   },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getFreelancer, updateFreelancer } from '../api/freelancer'
-import PageHeader from '../components/PageHeader'
+import PageHeader, { SectionTitle } from '../components/PageHeader'
 import LoadingState from '../components/LoadingState'
 import EmptyState from '../components/EmptyState'
 import { useToast } from '../components/Toast'
@@ -99,7 +99,7 @@ export default function Settings() {
         </div>
         <div>
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Skills</h2>
+            <SectionTitle>Skills</SectionTitle>
             <button type="button" className="btn-secondary" onClick={addSkill}>
               + Add Skill
             </button>

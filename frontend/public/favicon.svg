@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-2 {
+        stroke: #132228;
+      }
+
+      .cls-2, .cls-3 {
+        fill: none;
+        stroke-miterlimit: 10;
+        stroke-width: 6.3px;
+      }
+
+      .cls-3 {
+        stroke: #589c80;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="57.98" y1="53.79" x2="328.98" y2="332.79" gradientUnits="userSpaceOnUse">
+      <stop offset=".02" stop-color="#589c80"/>
+      <stop offset=".08" stop-color="#7cb19c"/>
+      <stop offset=".15" stop-color="#a4c9ba"/>
+      <stop offset=".23" stop-color="#c5dcd3"/>
+      <stop offset=".3" stop-color="#deebe6"/>
+      <stop offset=".38" stop-color="#f0f6f4"/>
+      <stop offset=".47" stop-color="#fbfcfc"/>
+      <stop offset=".56" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <circle class="cls-1" cx="200" cy="200" r="200"/>
+  <g>
+    <circle class="cls-2" cx="197" cy="203" r="112.68"/>
+    <circle class="cls-2" cx="197" cy="203" r="78.01"/>
+    <circle class="cls-3" cx="197" cy="203" r="32.2"/>
+    <line class="cls-2" x1="304.26" y1="95.74" x2="237.54" y2="162.46"/>
+    <line class="cls-2" x1="157.16" y1="163.16" x2="89.74" y2="95.74"/>
+    <path class="cls-3" d="M95.69,304.31l46.06-46.06c30.51-30.51,79.99-30.51,110.5,0l49.38,49.38"/>
+  </g>
+</svg>

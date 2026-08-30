@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { getDigitalTwin } from '../api/freelancer'
-import PageHeader from '../components/PageHeader'
+import PageHeader, { SectionTitle } from '../components/PageHeader'
 import LoadingState from '../components/LoadingState'
 import EmptyState from '../components/EmptyState'
 import WorkloadBar from '../components/WorkloadBar'
+import { DeadlineCell, PriorityBadge, StatusBadge } from '../components/StatusBadge'
 import { formatDate, serviceLabel } from '../lib/format'
 
 export default function DigitalTwin() {
@@ -46,28 +47,28 @@ export default function DigitalTwin() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="card">
-          <h2 className="text-sm font-semibold">Weekly capacity</h2>
+          <SectionTitle>Weekly capacity</SectionTitle>
           <div className="mt-4 h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid stroke="#e5e7eb" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} />
+                <CartesianGrid stroke="#e6e6e2" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#132228' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#132228' }} />
                 <Tooltip />
-                <Bar dataKey="hours" fill="#3f4c7a" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="hours" fill="#589C80" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
         <section className="card">
-          <h2 className="text-sm font-semibold">Skills</h2>
+          <SectionTitle>Skills</SectionTitle>
           {data.skills?.length ? (
             <ul className="mt-4 space-y-3">
               {data.skills.map((skill) => (
                 <li key={skill.skillName} className="flex items-center justify-between text-sm">
                   <span>{skill.skillName}</span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">{skill.level}</span>
+                  <span className="rounded-md bg-brand-teal/10 px-2 py-0.5 text-xs font-medium text-brand-ink">{skill.level}</span>
                 </li>
               ))}
             </ul>
@@ -81,40 +82,47 @@ export default function DigitalTwin() {
               }
             />
           )}
-          <p className="mt-4 text-sm text-slate-600">{data.historyNote}</p>
-          <p className="mt-1 text-xs text-slate-500">Historical adjustment factor: ×{data.historicalAdjustmentFactor}</p>
+          <p className="mt-4 text-sm text-brand-ink/70">{data.historyNote}</p>
+          <p className="mt-1 text-xs text-brand-ink/65">Historical adjustment factor: ×{data.historicalAdjustmentFactor}</p>
         </section>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="card">
-          <h2 className="text-sm font-semibold">Active projects</h2>
+          <SectionTitle>Active projects</SectionTitle>
           {data.activeProjects?.length ? (
-            <ul className="mt-4 divide-y divide-slate-100">
+            <ul className="mt-4 divide-y divide-brand-ink/10">
               {data.activeProjects.map((project) => (
-                <li key={project.id} className="py-3">
-                  <Link to={`/projects/${project.id}`} className="text-sm font-medium hover:underline">
-                    {project.title}
-                  </Link>
-                  <p className="text-xs text-slate-500">
-                    {project.clientName} · {project.estimatedHours}h · due {formatDate(project.deadline)}
-                  </p>
+                <li key={project.id} className="flex items-start justify-between gap-3 py-3">
+                  <div className="min-w-0">
+                    <Link to={`/projects/${project.id}`} className="text-sm font-medium text-brand-ink hover:text-brand-teal hover:underline">
+                      {project.title}
+                    </Link>
+                    <p className="text-xs text-brand-ink/65">
+                      {project.clientName} · {project.estimatedHours}h · due {formatDate(project.deadline)}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      <StatusBadge status={project.status} deadline={project.deadline} />
+                      <PriorityBadge deadline={project.deadline} />
+                    </div>
+                  </div>
+                  <DeadlineCell deadline={project.deadline} />
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-slate-500">No active projects.</p>
+            <p className="mt-3 text-sm text-brand-ink/65">No active projects.</p>
           )}
         </section>
 
         <section className="card">
-          <h2 className="text-sm font-semibold">Completed history</h2>
+          <SectionTitle>Completed history</SectionTitle>
           {data.completedHistory?.length ? (
-            <ul className="mt-4 divide-y divide-slate-100">
+            <ul className="mt-4 divide-y divide-brand-ink/10">
               {data.completedHistory.map((project) => (
                 <li key={project.id} className="py-3 text-sm">
-                  <div className="font-medium">{project.title}</div>
-                  <p className="text-xs text-slate-500">
+                  <div className="font-medium text-brand-ink">{project.title}</div>
+                  <p className="text-xs text-brand-ink/65">
                     {serviceLabel(project.serviceType)} · estimated {project.estimatedHours}h · actual {project.actualHours}h ·
                     diff {project.difference > 0 ? '+' : ''}
                     {project.difference}
@@ -123,7 +131,7 @@ export default function DigitalTwin() {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-slate-500">Complete a project to start building estimate history.</p>
+            <p className="mt-3 text-sm text-brand-ink/65">Complete a project to start building estimate history.</p>
           )}
         </section>
       </div>

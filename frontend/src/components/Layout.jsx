@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../auth/AuthContext'
+import Logo from './Logo'
 
 const links = [
   { to: '/', label: 'Dashboard' },
@@ -21,18 +22,17 @@ export default function Layout() {
   }
 
   return (
-    <div className="min-h-screen lg:flex">
-      <aside className="border-b border-slate-200 bg-white lg:flex lg:w-60 lg:flex-col lg:border-b-0 lg:border-r">
-        <div className="flex items-center justify-between px-5 py-4">
-          <div>
-            <div className="text-base font-semibold tracking-tight text-slate-900">Scopilot</div>
-            <div className="mt-0.5 text-[11px] leading-4 text-slate-500">Intelligent Scope & Workload Decision Support</div>
-          </div>
-          <button type="button" className="btn-secondary px-2 py-1 lg:hidden" onClick={() => setOpen((value) => !value)}>
+    <div className="min-h-screen bg-brand-canvas lg:flex">
+      <aside className="border-b border-brand-ink/10 bg-white lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-between gap-3 px-5 py-5">
+          <NavLink to="/" className="min-w-0" onClick={() => setOpen(false)}>
+            <Logo className="h-8 w-auto max-w-[168px]" />
+          </NavLink>
+          <button type="button" className="btn-secondary px-2.5 py-1 text-xs lg:hidden" onClick={() => setOpen((value) => !value)}>
             Menu
           </button>
         </div>
-        <nav className={`${open ? 'block' : 'hidden'} border-t border-slate-200 px-3 py-3 lg:block lg:border-t-0 lg:flex-1`}>
+        <nav className={`${open ? 'block' : 'hidden'} border-t border-brand-ink/10 px-3 py-3 lg:block lg:border-t-0 lg:flex-1`}>
           {links.map((link) => (
             <NavLink
               key={link.to}
@@ -40,24 +40,26 @@ export default function Layout() {
               end={link.to === '/'}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
-                `mb-1 block rounded-md px-3 py-2 text-sm ${
-                  isActive ? 'bg-slate-100 font-medium text-slate-900' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                `mb-0.5 block rounded-lg border-l-2 px-3 py-2 text-sm transition-colors ${
+                  isActive
+                    ? 'border-brand-teal bg-brand-teal/10 font-medium text-brand-ink'
+                    : 'border-transparent text-brand-ink/70 hover:bg-brand-canvas hover:text-brand-ink'
                 }`
               }
             >
               {link.label}
             </NavLink>
           ))}
-          <div className="mt-4 border-t border-slate-200 px-1 pt-3 lg:hidden">
-            <p className="truncate text-xs text-slate-500">{username}</p>
-            <button type="button" className="mt-2 text-sm text-slate-700" onClick={signOut}>
+          <div className="mt-4 border-t border-brand-ink/10 px-2 pt-3 lg:hidden">
+            <p className="truncate text-xs text-brand-ink/65">{username}</p>
+            <button type="button" className="mt-2 text-sm text-brand-ink/80 hover:text-brand-ink" onClick={signOut}>
               Sign Out
             </button>
           </div>
         </nav>
-        <div className="hidden border-t border-slate-200 px-4 py-3 lg:block">
-          <p className="truncate text-xs text-slate-500">{username}</p>
-          <button type="button" className="mt-2 text-sm text-slate-700 hover:underline" onClick={signOut}>
+        <div className="hidden border-t border-brand-ink/10 px-5 py-4 lg:block">
+          <p className="truncate text-xs text-brand-ink/65">{username}</p>
+          <button type="button" className="mt-2 text-sm text-brand-ink/80 hover:text-brand-ink hover:underline" onClick={signOut}>
             Sign Out
           </button>
         </div>

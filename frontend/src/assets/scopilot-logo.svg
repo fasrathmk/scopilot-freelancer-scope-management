@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528.69 130.7">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: 0em;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: #091e25;
+      }
+
+      .cls-4, .cls-5 {
+        fill: #1ca685;
+      }
+
+      .cls-6 {
+        stroke: #589c80;
+      }
+
+      .cls-6, .cls-7 {
+        fill: none;
+        stroke-miterlimit: 10;
+        stroke-width: 3.55px;
+      }
+
+      .cls-8 {
+        font-family: MyriadPro-Regular, 'Myriad Pro';
+        font-size: 108.96px;
+      }
+
+      .cls-3 {
+        letter-spacing: 0em;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-7 {
+        stroke: #132228;
+      }
+    </style>
+  </defs>
+  <text class="cls-8" transform="translate(163.02 103.43)"><tspan class="cls-3" x="0" y="0">S</tspan><tspan class="cls-1" x="54.37" y="0">c</tspan><tspan class="cls-2" x="102.53" y="0">o</tspan><tspan class="cls-5" x="162.35" y="0">P</tspan><tspan class="cls-4" x="218.57" y="0">ilot</tspan></text>
+  <circle class="cls-7" cx="65.35" cy="65.35" r="63.57"/>
+  <circle class="cls-7" cx="65.35" cy="65.35" r="44.01"/>
+  <circle class="cls-6" cx="65.35" cy="65.35" r="18.16"/>
+  <line class="cls-7" x1="125.86" y1="4.84" x2="88.22" y2="42.48"/>
+  <line class="cls-7" x1="42.87" y1="42.87" x2="4.84" y2="4.84"/>
+  <path class="cls-6" d="M8.2,122.5l25.98-25.98c17.21-17.21,45.12-17.21,62.34,0l27.86,27.86"/>
+</svg>

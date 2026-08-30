@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { acceptScopeChange, analyzeRequest, getProject } from '../api/projects'
-import PageHeader from '../components/PageHeader'
+import PageHeader, { SectionTitle } from '../components/PageHeader'
 import LoadingState from '../components/LoadingState'
 import EmptyState from '../components/EmptyState'
 import WorkloadBar from '../components/WorkloadBar'
-import { ClassificationBadge, RecommendationBadge } from '../components/StatusBadge'
+import { ClassificationBadge, PriorityBadge, RecommendationBadge, StatusBadge } from '../components/StatusBadge'
 import { useToast } from '../components/Toast'
 import { revisionUsage } from '../lib/projectActions'
 
@@ -87,9 +87,13 @@ export default function AnalyzeRequest() {
         title="Analyze client request"
         description={`Compare a new message against ${project.title}'s ScopeDNA. Classification is reviewed by backend rules, including revision limits.`}
         actions={
-          <Link to={`/projects/${id}`} className="btn-secondary">
-            Back to project
-          </Link>
+          <>
+            <StatusBadge status={project.projectStatus} deadline={project.deadline} />
+            <PriorityBadge deadline={project.deadline} />
+            <Link to={`/projects/${id}`} className="btn-secondary">
+              Back to project
+            </Link>
+          </>
         }
       />
 
@@ -97,7 +101,7 @@ export default function AnalyzeRequest() {
         <form onSubmit={onAnalyze} className="card space-y-4">
           <div>
             <label className="label">Project</label>
-            <input className="input bg-slate-50" value={`${project.title} — ${project.clientName}`} readOnly />
+            <input className="input bg-brand-canvas" value={`${project.title} — ${project.clientName}`} readOnly />
           </div>
           <div>
             <label className="label">Client request / message</label>
@@ -116,29 +120,29 @@ export default function AnalyzeRequest() {
               </button>
             ))}
           </div>
-          <div className="text-sm text-slate-600">
+          <div className="text-sm text-brand-ink/70">
             Revisions used: {revisionUsage(project.revisionsUsed, project.revisionLimit, project.unlimitedRevisions)}
           </div>
           <button type="submit" className="btn-primary" disabled={analyzing || project.projectStatus !== 'ACTIVE'}>
             {analyzing ? 'Analyzing request…' : 'Analyze Request'}
           </button>
           {project.projectStatus !== 'ACTIVE' ? (
-            <p className="text-xs text-slate-500">Requests can only be analyzed while the project is active.</p>
+            <p className="text-xs text-brand-ink/65">Requests can only be analyzed while the project is active.</p>
           ) : null}
         </form>
 
         <section className="card space-y-4">
           {!request ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-brand-ink/65">
               Paste a message to classify it as a normal revision, new scope, revision-limit exceeded, or clarification required.
             </p>
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold">Classification</h2>
+                <SectionTitle>Classification</SectionTitle>
                 <ClassificationBadge value={request.finalClassification} />
               </div>
-              <p className="text-sm text-slate-700">{request.explanation}</p>
+              <p className="text-sm text-brand-ink/80">{request.explanation}</p>
               <div className="grid gap-2 text-sm sm:grid-cols-2">
                 <Meta label="Classification" value={request.finalClassification} />
                 <Meta label="Reason" value={request.explanation} />
@@ -154,8 +158,8 @@ export default function AnalyzeRequest() {
               </div>
               {request.detectedScopeItems?.length ? (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Scope change</h3>
-                  <ul className="mt-1 text-sm text-slate-700">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-brand-ink/65">Scope change</h3>
+                  <ul className="mt-1 text-sm text-brand-ink/80">
                     {request.detectedScopeItems.map((item) => (
                       <li key={item}>• {item}</li>
                     ))}
@@ -164,18 +168,18 @@ export default function AnalyzeRequest() {
               ) : null}
 
               {extra ? (
-                <div className="rounded-md border border-slate-200 p-4">
+                <div className="rounded-md border border-brand-ink/10 p-4">
                   <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold">Digital Twin re-simulation</h3>
+                    <SectionTitle>Digital Twin re-simulation</SectionTitle>
                     <RecommendationBadge value={extra.recommendation} />
                   </div>
-                  <p className="text-sm text-slate-600">Additional estimated effort: {extra.additionalHours}h</p>
-                  <p className="mb-3 text-sm text-slate-600">Deadline risk: {extra.deadlineRisk}</p>
+                  <p className="text-sm text-brand-ink/70">Additional estimated effort: {extra.additionalHours}h</p>
+                  <p className="mb-3 text-sm text-brand-ink/70">Deadline risk: {extra.deadlineRisk}</p>
                   <WorkloadBar value={extra.currentWorkload} label="Current workload" />
                   <div className="mt-3">
                     <WorkloadBar value={extra.projectedWorkload} label="Projected workload" />
                   </div>
-                  <ul className="mt-3 space-y-1 text-sm text-slate-700">
+                  <ul className="mt-3 space-y-1 text-sm text-brand-ink/80">
                     {extra.suggestions?.map((item) => (
                       <li key={item}>• {item}</li>
                     ))}
@@ -187,9 +191,9 @@ export default function AnalyzeRequest() {
               ) : null}
 
               <div>
-                <h3 className="text-sm font-semibold">Suggested client reply</h3>
-                <p className="mt-2 rounded-md bg-slate-50 p-3 text-sm text-slate-800">{result.suggestedReply}</p>
-                <p className="mt-2 text-xs text-slate-500">Review this message before sending. Scopilot does not send it.</p>
+                <SectionTitle>Suggested client reply</SectionTitle>
+                <p className="mt-2 rounded-lg bg-brand-canvas p-3 text-sm text-brand-ink">{result.suggestedReply}</p>
+                <p className="mt-2 text-xs text-brand-ink/65">Review this message before sending. It is not sent automatically.</p>
                 <button type="button" className="btn-secondary mt-3" onClick={copyReply}>
                   {copied ? 'Copied' : 'Copy Suggested Reply'}
                 </button>
@@ -205,8 +209,8 @@ export default function AnalyzeRequest() {
 function Meta({ label, value }) {
   return (
     <div>
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="font-medium text-slate-900">{value || '—'}</div>
+      <div className="text-xs text-brand-ink/65">{label}</div>
+      <div className="font-medium text-brand-ink">{value || '—'}</div>
     </div>
   )
 }

@@ -14,10 +14,10 @@ import com.scopilot.entity.Project;
 import com.scopilot.entity.enums.ProjectStatus;
 import com.scopilot.repository.FreelancerRepository;
 import com.scopilot.repository.ProjectRepository;
+import com.scopilot.util.DeadlineDisplay;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -83,16 +83,19 @@ public class FreelancerService {
                 .count();
 
         List<UpcomingDeadlineDto> deadlines = active.stream()
-                .sorted(Comparator.comparing(Project::getDeadline))
+                .sorted(Comparator.comparing(Project::getDeadline, Comparator.nullsLast(Comparator.naturalOrder())))
                 .limit(5)
                 .map(p -> new UpcomingDeadlineDto(p.getId(), p.getTitle(), p.getClientName(), p.getDeadline(), p.getProjectStatus()))
                 .toList();
 
         List<AttentionProjectDto> attention = new ArrayList<>();
-        LocalDate soon = LocalDate.now().plusDays(3);
         for (Project project : active) {
-            if (project.getDeadline() != null && !project.getDeadline().isAfter(soon)) {
-                attention.add(new AttentionProjectDto(project.getId(), project.getTitle(), "Deadline within 3 days"));
+            if (project.getDeadline() != null && DeadlineDisplay.daysUntil(project.getDeadline()) <= 3) {
+                attention.add(new AttentionProjectDto(
+                        project.getId(),
+                        project.getTitle(),
+                        DeadlineDisplay.attentionReason(project.getDeadline())
+                ));
             }
             if (!project.isUnlimitedRevisions() && project.getRevisionLimit() != null && project.getRevisionsUsed() != null
                     && project.getRevisionsUsed() >= project.getRevisionLimit()) {

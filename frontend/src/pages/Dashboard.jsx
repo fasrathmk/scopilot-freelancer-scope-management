@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getDashboard } from '../api/freelancer'
-import PageHeader from '../components/PageHeader'
+import PageHeader, { SectionTitle } from '../components/PageHeader'
 import LoadingState from '../components/LoadingState'
 import EmptyState from '../components/EmptyState'
 import WorkloadBar from '../components/WorkloadBar'
-import { StatusBadge } from '../components/StatusBadge'
-import { formatDate } from '../lib/format'
+import { DeadlineCell, PriorityBadge, StatusBadge } from '../components/StatusBadge'
+
+function attentionAccent(reason = '') {
+  const text = reason.toLowerCase()
+  if (text.includes('overdue') || text.includes('passed') || text.includes('due today') || text.includes('due in 1')) {
+    return 'border-l-brand-gold'
+  }
+  return 'border-l-brand-teal'
+}
 
 export default function Dashboard() {
   const [data, setData] = useState(null)
@@ -42,14 +49,14 @@ export default function Dashboard() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <div className="card">
           <div className="muted">Active projects</div>
-          <div className="mt-2 text-2xl font-semibold">{data.activeProjectCount}</div>
+          <div className="mt-2 text-2xl font-semibold tabular-nums text-brand-ink">{data.activeProjectCount}</div>
         </div>
         <div className="card">
           <div className="muted">Negotiations</div>
-          <div className="mt-2 text-2xl font-semibold">{data.negotiationCount ?? 0}</div>
+          <div className="mt-2 text-2xl font-semibold tabular-nums text-brand-ink">{data.negotiationCount ?? 0}</div>
         </div>
         <div className="card">
           <div className="muted">Current workload</div>
@@ -59,68 +66,76 @@ export default function Dashboard() {
         </div>
         <div className="card">
           <div className="muted">Available hours / week</div>
-          <div className="mt-2 text-2xl font-semibold">{data.availableHoursPerWeek}</div>
+          <div className="mt-2 text-2xl font-semibold tabular-nums text-brand-ink">{data.availableHoursPerWeek}</div>
         </div>
         <div className="card">
           <div className="muted">Free capacity</div>
-          <div className="mt-2 text-2xl font-semibold">{data.freeHours}h</div>
-          <p className="mt-1 text-xs text-slate-500">{data.committedHours}h already committed</p>
+          <div className="mt-2 text-2xl font-semibold tabular-nums text-brand-ink">{data.freeHours}h</div>
+          <p className="mt-1 text-xs text-brand-ink/65">{data.committedHours}h already committed</p>
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-7 grid gap-5 lg:grid-cols-2">
         <section className="card">
-          <h2 className="text-sm font-semibold text-slate-900">Upcoming deadlines</h2>
+          <SectionTitle>Upcoming deadlines</SectionTitle>
           {data.upcomingDeadlines?.length ? (
-            <ul className="mt-4 divide-y divide-slate-100">
+            <ul className="mt-4 divide-y divide-brand-ink/10">
               {data.upcomingDeadlines.map((item) => (
-                <li key={item.projectId} className="flex items-center justify-between py-3">
-                  <div>
-                    <Link to={`/projects/${item.projectId}`} className="text-sm font-medium text-slate-900 hover:underline">
+                <li key={item.projectId} className="flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-0">
+                  <div className="min-w-0">
+                    <Link to={`/projects/${item.projectId}`} className="text-sm font-medium text-brand-ink hover:text-brand-teal hover:underline">
                       {item.title}
                     </Link>
-                    <p className="text-xs text-slate-500">{item.clientName}</p>
+                    <p className="mt-0.5 text-xs text-brand-ink/65">{item.clientName}</p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      <StatusBadge status={item.status} deadline={item.deadline} />
+                      <PriorityBadge deadline={item.deadline} />
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-sm text-slate-700">{formatDate(item.deadline)}</div>
-                    <StatusBadge status={item.status} />
+                  <div className="shrink-0 text-right">
+                    <DeadlineCell deadline={item.deadline} />
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-slate-500">No active deadlines.</p>
+            <p className="mt-4 text-sm text-brand-ink/65">No active deadlines.</p>
           )}
         </section>
 
         <section className="card">
-          <h2 className="text-sm font-semibold text-slate-900">Needs attention</h2>
+          <SectionTitle accent="gold">Needs attention</SectionTitle>
           {data.needingAttention?.length ? (
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {data.needingAttention.map((item) => (
-                <li key={`${item.projectId}-${item.reason}`} className="rounded-md border border-slate-200 px-3 py-2">
-                  <Link to={`/projects/${item.projectId}`} className="text-sm font-medium text-slate-900 hover:underline">
+                <li
+                  key={`${item.projectId}-${item.reason}`}
+                  className={`rounded-lg border border-brand-ink/10 border-l-[3px] bg-white px-3 py-2.5 ${attentionAccent(item.reason)}`}
+                >
+                  <Link to={`/projects/${item.projectId}`} className="text-sm font-medium text-brand-ink hover:text-brand-teal hover:underline">
                     {item.title}
                   </Link>
-                  <p className="text-xs text-slate-500">{item.reason}</p>
+                  <p className="mt-0.5 text-xs text-brand-ink/70">{item.reason}</p>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-slate-500">Nothing needs attention right now.</p>
+            <p className="mt-4 text-sm text-brand-ink/65">Nothing needs attention right now.</p>
           )}
         </section>
       </div>
 
-      <section className="mt-6">
-        <h2 className="mb-3 text-sm font-semibold text-slate-900">Active projects</h2>
+      <section className="mt-7">
+        <SectionTitle>Active projects</SectionTitle>
         {data.activeProjects?.length ? (
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="table-wrap mt-3">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-brand-canvas text-xs uppercase tracking-wide text-brand-ink/70">
                 <tr>
                   <th className="px-4 py-3 font-medium">Project</th>
                   <th className="px-4 py-3 font-medium">Client</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Priority</th>
                   <th className="px-4 py-3 font-medium">Deadline</th>
                   <th className="px-4 py-3 font-medium">Hours</th>
                   <th className="px-4 py-3 font-medium">Revisions</th>
@@ -128,16 +143,24 @@ export default function Dashboard() {
               </thead>
               <tbody>
                 {data.activeProjects.map((project) => (
-                  <tr key={project.id} className="border-t border-slate-100">
-                    <td className="px-4 py-3">
-                      <Link to={`/projects/${project.id}`} className="font-medium text-slate-900 hover:underline">
+                  <tr key={project.id} className="border-t border-brand-ink/10 transition-colors hover:bg-brand-canvas/70">
+                    <td className="px-4 py-3.5">
+                      <Link to={`/projects/${project.id}`} className="font-medium text-brand-ink hover:text-brand-teal hover:underline">
                         {project.title}
                       </Link>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{project.clientName}</td>
-                    <td className="px-4 py-3 text-slate-600">{formatDate(project.deadline)}</td>
-                    <td className="px-4 py-3 text-slate-600">{project.estimatedHours ?? '—'}h</td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3.5 text-brand-ink/70">{project.clientName}</td>
+                    <td className="px-4 py-3.5">
+                      <StatusBadge status={project.projectStatus} deadline={project.deadline} />
+                    </td>
+                    <td className="px-4 py-3.5">
+                      <PriorityBadge deadline={project.deadline} />
+                    </td>
+                    <td className="px-4 py-3.5">
+                      <DeadlineCell deadline={project.deadline} />
+                    </td>
+                    <td className="px-4 py-3.5 tabular-nums text-brand-ink/70">{project.estimatedHours ?? '—'}h</td>
+                    <td className="px-4 py-3.5 tabular-nums text-brand-ink/70">
                       {project.unlimitedRevisions ? `${project.revisionsUsed} / Unlimited` : `${project.revisionsUsed}/${project.revisionLimit}`}
                     </td>
                   </tr>
@@ -146,15 +169,17 @@ export default function Dashboard() {
             </table>
           </div>
         ) : (
-          <EmptyState
-            title="No projects yet."
-            description="Create a project from a client brief to get started."
-            action={
-              <Link to="/projects/new" className="btn-primary">
-                Create your first project
-              </Link>
-            }
-          />
+          <div className="mt-3">
+            <EmptyState
+              title="No projects yet."
+              description="Create a project from a client brief to get started."
+              action={
+                <Link to="/projects/new" className="btn-primary">
+                  Create your first project
+                </Link>
+              }
+            />
+          </div>
         )}
       </section>
     </div>
